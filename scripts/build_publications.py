@@ -18,22 +18,22 @@ from xml.etree import ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 
 THEME_INIT = """<script>
-try { const mode = localStorage.getItem('wcTheme') || '2';
+try { const mode = localStorage.getItem('wcTheme') || '0';
   document.documentElement.dataset.theme = mode === '1' || (mode === '2' && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
-} catch (_) { document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+} catch (_) { document.documentElement.dataset.theme = 'light'; }
 </script>"""
 
 BEHAVIOR = """<script>
 (() => {
   const theme = document.getElementById('publication-theme');
   const systemTheme = matchMedia('(prefers-color-scheme: dark)');
-  let mode = '2';
-  try { mode = localStorage.getItem('wcTheme') || '2'; } catch (_) {}
+  let mode = '0';
+  try { mode = localStorage.getItem('wcTheme') || '0'; } catch (_) {}
   const applyTheme = () => { document.documentElement.dataset.theme = mode === '1' || (mode === '2' && systemTheme.matches) ? 'dark' : 'light'; };
   theme.value = mode;
   theme.addEventListener('change', () => { mode = theme.value; try { localStorage.setItem('wcTheme', mode); } catch (_) {} applyTheme(); });
   if (systemTheme.addEventListener) systemTheme.addEventListener('change', applyTheme);
-  window.addEventListener('storage', event => { if (event.key === 'wcTheme') { mode = event.newValue || '2'; theme.value = mode; applyTheme(); } });
+  window.addEventListener('storage', event => { if (event.key === 'wcTheme') { mode = event.newValue || '0'; theme.value = mode; applyTheme(); } });
   document.querySelectorAll('.copy-citation').forEach(button => {
     button.addEventListener('click', async () => {
       const citation = button.closest('.citation');
@@ -218,7 +218,7 @@ def page(profile: dict, title: str, path: str, description: str, body: str, *, s
   <nav class="site-nav" aria-label="Main navigation">
     <a href="/">Home</a><a href="/publication/" {'aria-current="page"' if path == '/publication/' else ''}>Publications</a><a href="/#contact">Contact</a>
     <label><span class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Color theme</span>
-    <select class="theme-select" id="publication-theme" aria-label="Color theme"><option value="2">Auto theme</option><option value="0">Light theme</option><option value="1">Dark theme</option></select></label>
+    <select class="theme-select" id="publication-theme" aria-label="Color theme"><option value="0">Light theme</option><option value="1">Dark theme</option><option value="2">Auto theme</option></select></label>
   </nav>
 </div></header>
 <main id="main-content">{body}</main>
