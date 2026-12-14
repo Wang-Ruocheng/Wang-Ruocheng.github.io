@@ -179,10 +179,6 @@ def render_homepage(profile, publications, news, honors, asset_versions=None):
           <p class="education-meta">{bsc_dates}</p>
         </div>
         <p class="teaching-note"><strong>Teaching assistant:</strong> Quantum Mechanics II, Autumn 2024, SJTU.</p>
-        <details class="personal-background">
-          <summary>Personal background</summary>
-          <p>I am from Suqian, Jiangsu.</p>
-        </details>
       </section>
 
       <section class="content-section" id="honors" aria-labelledby="honors-heading">

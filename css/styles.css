@@ -106,9 +106,6 @@ p { margin: 0 0 .95rem; }
 .internship-note p:last-child { margin-bottom: 0; }
 .research-interests { margin: .85rem 0; }
 .section-intro { margin: -.2rem 0 1.2rem; font-size: .89rem; }
-.personal-background { margin: 1rem 0 0; font-size: .91rem; }
-.personal-background summary { color: var(--link); width: fit-content; }
-.personal-background p { margin: .55rem 0 0; }
 .news-list { list-style: none; padding: 0; margin: 0; }
 .news-list li { display: grid; grid-template-columns: 5.8rem minmax(0, 1fr); gap: .3rem .9rem; margin-bottom: .75rem; font-size: .95rem; line-height: 1.6; }
 .news-list time { color: var(--muted); font-size: .86rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
