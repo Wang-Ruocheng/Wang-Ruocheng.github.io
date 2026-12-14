@@ -181,7 +181,7 @@ def render_homepage(profile, publications, news, honors, asset_versions=None):
         <p class="teaching-note"><strong>Teaching assistant:</strong> Quantum Mechanics II, Autumn 2024, SJTU.</p>
         <details class="personal-background">
           <summary>Personal background</summary>
-          <p>I am from Suqian, Jiangsu. I attended Huaiyin Middle School from 2016 to 2019 and joined the Jiangsu provincial Physics Olympiad team in 2018.</p>
+          <p>I am from Suqian, Jiangsu.</p>
         </details>
       </section>
 
