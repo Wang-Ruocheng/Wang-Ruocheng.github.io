@@ -2,6 +2,19 @@
 (() => {
   "use strict";
 
+  const visitorMap = document.querySelector(".visitor-map[data-image-url]");
+  if (visitorMap) {
+    const imageUrl = new URL(visitorMap.dataset.imageUrl);
+    // The counter caches its JPEG for a week. Reuse it for five minutes per browser.
+    imageUrl.searchParams.set("v", Math.floor(Date.now() / 300_000));
+    const dots = new Image(180, 90);
+    dots.className = "visitor-map-dots";
+    dots.alt = "";
+    dots.referrerPolicy = "origin";
+    dots.src = imageUrl.href;
+    visitorMap.append(dots);
+  }
+
   const themeSelect = document.getElementById("theme-select");
   const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
   const validTheme = value => ["0", "1", "2"].includes(value) ? value : "0";

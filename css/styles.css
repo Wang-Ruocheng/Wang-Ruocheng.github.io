@@ -100,6 +100,7 @@ p { margin: 0 0 .95rem; }
 .sidebar-controls button:hover { border-color: var(--button-border); background: var(--note); }
 .visitor-map { display: grid; position: relative; width: 180px; max-width: 100%; margin: 1rem auto 0; }
 .visitor-map-filter { position: absolute; }
+.visitor-map noscript { grid-area: 1 / 1; }
 .visitor-map img { grid-area: 1 / 1; display: block; width: 100%; height: auto; }
 .visitor-map-dots { filter: url("#visitor-dots"); }
 .site-content { min-width: 0; overflow-wrap: break-word; }

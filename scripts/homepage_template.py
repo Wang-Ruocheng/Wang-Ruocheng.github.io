@@ -87,6 +87,7 @@ def render_homepage(profile, publications, news, honors, asset_versions=None):
     bsc_start = profile.get("bsc_start")
     bsc_dates = f"{bsc_start}–{profile['bsc_end']}" if bsc_start else str(profile["bsc_end"])
     papers = "\n".join(publication_html(publication, name) for publication in publications)
+    visitor_image_url = h("https://smallcounter.com/map/view.php?type=180&id=1797533279")
     return f'''<!doctype html>
 <html lang="en" data-theme="light">
 <head>
@@ -144,7 +145,7 @@ def render_homepage(profile, publications, news, honors, asset_versions=None):
         <button class="search-toggle" type="button" data-open-search>{icon('search')}<span>Search</span></button>
         <label class="theme-label"><span class="visually-hidden">Color theme</span><select id="theme-select" aria-label="Color theme"><option value="0">Light</option><option value="1">Dark</option><option value="2">System</option></select></label>
       </div>
-      <a class="visitor-map" href="https://smallcounter.com/vmap/1797533279/" target="_blank" rel="noopener" aria-label="View visitor statistics">
+      <a class="visitor-map" href="https://smallcounter.com/vmap/1797533279/" data-image-url="{visitor_image_url}" target="_blank" rel="noopener" aria-label="View visitor statistics">
         <svg class="visitor-map-filter" aria-hidden="true" width="0" height="0" focusable="false">
           <defs>
             <filter id="visitor-dots" color-interpolation-filters="sRGB">
@@ -153,12 +154,12 @@ def render_homepage(profile, publications, news, honors, asset_versions=None):
                                                    0 0 0 0 .435
                                                    0 0 0 0 .612
                                                    6 -5 -1 0 -1.42"/>
-              <feMorphology operator="erode" radius="1.5"/>
+              <feMorphology operator="erode" radius="1"/>
             </filter>
           </defs>
         </svg>
         <img src="/media/visitor-map-land.svg" width="180" height="90" alt="">
-        <img class="visitor-map-dots" src="https://smallcounter.com/map/view.php?type=180&amp;id=1797533279" width="180" height="90" decoding="async" referrerpolicy="origin" alt="">
+        <noscript><img class="visitor-map-dots" src="{visitor_image_url}" width="180" height="90" referrerpolicy="origin" alt=""></noscript>
       </a>
     </aside>
 
