@@ -98,6 +98,8 @@ p { margin: 0 0 .95rem; }
 .sidebar-controls svg { width: 14px; height: 14px; flex: none; }
 .sidebar-controls select { appearance: none; padding-right: 1.6rem; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='m2 2 4 4 4-4' fill='none' stroke='%23808a96' stroke-width='1.5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right .45rem center; background-size: .65rem; }
 .sidebar-controls button:hover { border-color: var(--button-border); background: var(--note); }
+.visitor-map { display: block; width: 180px; max-width: 100%; margin: 1rem auto 0; }
+.visitor-map img { display: block; width: 100%; height: auto; border-radius: 3px; }
 .site-content { min-width: 0; overflow-wrap: break-word; }
 .content-section { scroll-margin-top: 32px; }
 .content-section + .content-section { margin-top: 2.35rem; }
@@ -217,7 +219,7 @@ dialog::backdrop { background: rgba(16, 26, 38, .45); }
   .site-layout { display: block; max-width: none; margin: 0; padding: 0; }
   .profile-sidebar { position: static; margin-bottom: 1.5rem; }
   .profile-avatar, .profile-portrait, .profile-sidebar .avatar, .profile-sidebar > img { width: 80px; height: 80px; }
-  .sidebar-nav, .sidebar-controls, .skip-link, dialog { display: none !important; }
+  .sidebar-nav, .sidebar-controls, .visitor-map, .skip-link, dialog { display: none !important; }
   .content-section + .content-section { margin-top: 1.5rem; }
   .publication-item, .education-item { break-inside: avoid; }
   h2, h3 { break-after: avoid; }

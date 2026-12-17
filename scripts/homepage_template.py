@@ -144,6 +144,9 @@ def render_homepage(profile, publications, news, honors, asset_versions=None):
         <button class="search-toggle" type="button" data-open-search>{icon('search')}<span>Search</span></button>
         <label class="theme-label"><span class="visually-hidden">Color theme</span><select id="theme-select" aria-label="Color theme"><option value="0">Light</option><option value="1">Dark</option><option value="2">System</option></select></label>
       </div>
+      <a class="visitor-map" href="https://smallcounter.com/vmap/1797533279/" target="_blank" rel="noopener" aria-label="View visitor statistics">
+        <img src="https://smallcounter.com/map/view.php?type=180&amp;id=1797533279" width="180" height="90" decoding="async" referrerpolicy="origin" alt="">
+      </a>
     </aside>
 
     <main class="site-content" id="main-content">
