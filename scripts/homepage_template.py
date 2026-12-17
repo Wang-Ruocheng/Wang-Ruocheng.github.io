@@ -145,7 +145,20 @@ def render_homepage(profile, publications, news, honors, asset_versions=None):
         <label class="theme-label"><span class="visually-hidden">Color theme</span><select id="theme-select" aria-label="Color theme"><option value="0">Light</option><option value="1">Dark</option><option value="2">System</option></select></label>
       </div>
       <a class="visitor-map" href="https://smallcounter.com/vmap/1797533279/" target="_blank" rel="noopener" aria-label="View visitor statistics">
-        <img src="https://smallcounter.com/map/view.php?type=180&amp;id=1797533279" width="180" height="90" decoding="async" referrerpolicy="origin" alt="">
+        <svg class="visitor-map-filter" aria-hidden="true" width="0" height="0" focusable="false">
+          <defs>
+            <filter id="visitor-dots" color-interpolation-filters="sRGB">
+              <!-- SmallCounter paints saturated red markers. Use excess red as opacity on the blue overlay. -->
+              <feColorMatrix type="matrix" values="0 0 0 0 .208
+                                                   0 0 0 0 .435
+                                                   0 0 0 0 .612
+                                                   6 -5 -1 0 -1.42"/>
+              <feMorphology operator="erode" radius="1.5"/>
+            </filter>
+          </defs>
+        </svg>
+        <img src="/media/visitor-map-land.svg" width="180" height="90" alt="">
+        <img class="visitor-map-dots" src="https://smallcounter.com/map/view.php?type=180&amp;id=1797533279" width="180" height="90" decoding="async" referrerpolicy="origin" alt="">
       </a>
     </aside>
 

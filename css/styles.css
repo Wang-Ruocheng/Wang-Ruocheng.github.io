@@ -98,8 +98,10 @@ p { margin: 0 0 .95rem; }
 .sidebar-controls svg { width: 14px; height: 14px; flex: none; }
 .sidebar-controls select { appearance: none; padding-right: 1.6rem; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='m2 2 4 4 4-4' fill='none' stroke='%23808a96' stroke-width='1.5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right .45rem center; background-size: .65rem; }
 .sidebar-controls button:hover { border-color: var(--button-border); background: var(--note); }
-.visitor-map { display: block; width: 180px; max-width: 100%; margin: 1rem auto 0; }
-.visitor-map img { display: block; width: 100%; height: auto; border-radius: 3px; }
+.visitor-map { display: grid; position: relative; width: 180px; max-width: 100%; margin: 1rem auto 0; }
+.visitor-map-filter { position: absolute; }
+.visitor-map img { grid-area: 1 / 1; display: block; width: 100%; height: auto; }
+.visitor-map-dots { filter: url("#visitor-dots"); }
 .site-content { min-width: 0; overflow-wrap: break-word; }
 .content-section { scroll-margin-top: 32px; }
 .content-section + .content-section { margin-top: 2.35rem; }
